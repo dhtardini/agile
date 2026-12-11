@@ -157,21 +157,15 @@ h2 em{font-style:italic;color:var(--copper-d)}
 .credly:hover{color:#fff}
 
 /* BOOKS */
-.books{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
-.book{display:flex;flex-direction:column;text-decoration:none;background:#fff;border:1px solid var(--line-l);border-radius:18px;overflow:hidden;transition:.4s;color:var(--ink)}
-.book:hover{transform:translateY(-8px);box-shadow:0 30px 60px -25px rgba(16,37,31,.5)}
-.cover{aspect-ratio:3/2.4;padding:20px;display:flex;flex-direction:column;justify-content:space-between;color:#fff;position:relative;overflow:hidden}
-.cover::after{content:"";position:absolute;width:140%;aspect-ratio:1;border-radius:50%;right:-60%;bottom:-70%;background:rgba(255,255,255,.1)}
-.cover small{font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;opacity:.85;font-weight:700}
-.cover b{font-family:var(--serif);font-weight:400;font-size:3.2rem;line-height:1;position:relative;z-index:1;font-style:italic}
-.c1{background:linear-gradient(135deg,#1f4a3d,#0a1814)}.c2{background:linear-gradient(135deg,#b5622a,#6b2f12)}.c3{background:linear-gradient(135deg,#2d6a5a,#17352c)}.c4{background:linear-gradient(135deg,#4a5c55,#10251f)}
-.book-body{padding:22px 22px 24px;display:flex;flex-direction:column;flex:1}
-.book h3{font-family:var(--serif);font-weight:500;font-size:1.18rem;line-height:1.25;margin-bottom:10px;flex:1}
-.book .meta{font-size:.78rem;color:var(--ink-soft);letter-spacing:.03em}
-.book .go{margin-top:14px;font-size:.85rem;font-weight:700;color:var(--copper-d);display:flex;justify-content:space-between}
-.book:hover .go span{transform:translate(4px,-4px)}
-.book .go span{transition:.3s}
-.scrum{margin-top:44px;padding:30px 34px;border-radius:18px;background:var(--green-800);color:var(--cream);display:flex;flex-wrap:wrap;gap:16px 40px;align-items:center;justify-content:space-between}
+.books{list-style:none;display:flex;flex-wrap:wrap;gap:30px 26px}
+.bk{display:flex;flex-direction:column;align-items:center;gap:12px;width:104px;text-decoration:none;color:var(--ink);text-align:center}
+.mini{position:relative;width:62px;height:84px;border-radius:3px 7px 7px 3px;display:grid;place-items:center;color:#fff;font:italic 400 1.35rem var(--serif);box-shadow:0 10px 22px -10px rgba(16,37,31,.6),inset 5px 0 0 rgba(0,0,0,.18);transition:transform .35s,box-shadow .35s}
+.mini::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(115deg,rgba(255,255,255,.22),transparent 45%)}
+.bk:hover .mini,.bk:focus-visible .mini{transform:translateY(-6px) rotate(-3deg);box-shadow:0 18px 28px -12px rgba(16,37,31,.65),inset 5px 0 0 rgba(0,0,0,.18)}
+.bk .t{font-size:.76rem;line-height:1.3;color:var(--ink-soft);transition:color .25s;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.bk:hover .t,.bk:focus-visible .t{color:var(--copper-d)}
+.c1{background:#1f4a3d}.c2{background:#b5622a}.c3{background:#2d6a5a}.c4{background:#4a5c55}
+.scrum{margin-top:48px;padding:30px 34px;border-radius:18px;background:var(--green-800);color:var(--cream);display:flex;flex-wrap:wrap;gap:16px 40px;align-items:center;justify-content:space-between}
 .scrum p{max-width:68ch;font-size:1rem;color:rgba(245,240,230,.82)}
 .scrum a{color:var(--mint);font-weight:600}
 
@@ -204,7 +198,6 @@ footer a:hover{color:#fff}
 .rv.in{opacity:1;transform:none}
 
 @media (max-width:1000px){
-  .books{grid-template-columns:repeat(2,1fr)}
   .cards{grid-template-columns:repeat(2,1fr)}
 }
 @media (max-width:820px){
@@ -223,7 +216,8 @@ footer a:hover{color:#fff}
 }
 @media (max-width:620px){
   body{font-size:16px}
-  .cards,.books{grid-template-columns:1fr}
+  .cards{grid-template-columns:1fr}
+  .books{gap:26px 18px;justify-content:center}
   .stat span{font-size:.76rem}
   .scrum{padding:24px}
 }
@@ -403,16 +397,16 @@ footer a:hover{color:#fff}
 <section class="light" id="books">
   <div class="wrap">
     <div class="sec-head rv"><span class="num">05 — Books &amp; ideas</span><h2>Ideas worth <em>putting in print.</em></h2></div>
-    <div class="books">
-      <a class="book rv" href="https://www.amazon.es/El-plan-Eliana-Ciencia-Ficci%C3%B3n/dp/B0HN77NQF7/" target="_blank" rel="noopener"><div class="cover c2"><small>Tech sci-fi</small><b>01</b></div><div class="book-body"><h3>El Plan B de Eliana</h3><div class="meta">Tech sci-fi · Science · Letrame</div><div class="go">Amazon <span>↗</span></div></div></a>
-      <a class="book rv" href="https://www.amazon.es/EL-HILO-ARIADNA-Tejiendo-exponencial/dp/B0DJCTLSP6/" target="_blank" rel="noopener"><div class="cover c1"><small>Organizations</small><b>02</b></div><div class="book-body"><h3>El Hilo de Ariadna</h3><div class="meta">Organizations · Change</div><div class="go">Amazon <span>↗</span></div></div></a>
-      <a class="book rv" href="https://www.amazon.es/s?k=El+Silencio+de+la+Humanidad+David+Hernan+Tardini" target="_blank" rel="noopener"><div class="cover c3"><small>Technology</small><b>03</b></div><div class="book-body"><h3>El Silencio de la Humanidad</h3><div class="meta">Technology · Society</div><div class="go">Amazon <span>↗</span></div></div></a>
-      <a class="book rv" href="https://www.amazon.es/AGILE-VERDADES-MEDIAS-FALSAS-EXPECTATIVAS/dp/B0CM5LN574" target="_blank" rel="noopener"><div class="cover c4"><small>Agile</small><b>04</b></div><div class="book-body"><h3>AGILE: Half-Truths and False Expectations</h3><div class="meta">Agile · Practice</div><div class="go">Amazon <span>↗</span></div></div></a>
-      <a class="book rv" href="https://www.amazon.com/-/es/David-Hernan-Tardini/dp/B0BS93Z5H7" target="_blank" rel="noopener"><div class="cover c3"><small>Sustainability</small><b>05</b></div><div class="book-body"><h3>Sustainable Agility Based on the Experience of Real Implementations in Large Companies</h3><div class="meta">Sustainability · Software</div><div class="go">Amazon <span>↗</span></div></div></a>
-      <a class="book rv" href="https://www.amazon.com/-/es/David-Hernan-Tardini/dp/B0B1C2Z56R" target="_blank" rel="noopener"><div class="cover c1"><small>Agile</small><b>06</b></div><div class="book-body"><h3>Agile Sustainable Development</h3><div class="meta">Agile · Sustainability</div><div class="go">Amazon <span>↗</span></div></div></a>
-      <a class="book rv" href="https://www.amazon.es/Agilidad-cultura-corporativa-Hernan-Tardini-ebook/dp/B085S5R2PV" target="_blank" rel="noopener"><div class="cover c4"><small>Culture</small><b>07</b></div><div class="book-body"><h3>Agility and Corporate Culture</h3><div class="meta">Agility · Culture</div><div class="go">Amazon <span>↗</span></div></div></a>
-      <a class="book rv" href="https://www.amazon.es/camino-Agilidad-David-Hernan-Tardini/dp/B08QT9ZQF9" target="_blank" rel="noopener"><div class="cover c2"><small>Learning</small><b>08</b></div><div class="book-body"><h3>The Way of Agile</h3><div class="meta">Agile · Learning</div><div class="go">Amazon <span>↗</span></div></div></a>
-    </div>
+    <ul class="books">
+      <li class="rv"><a class="bk" href="https://www.amazon.es/El-plan-Eliana-Ciencia-Ficci%C3%B3n/dp/B0HN77NQF7/" target="_blank" rel="noopener" title="El Plan B de Eliana" aria-label="El Plan B de Eliana (Amazon)"><span class="mini c2" aria-hidden="true">PB</span><span class="t">El Plan B de Eliana</span></a></li>
+      <li class="rv"><a class="bk" href="https://www.amazon.es/EL-HILO-ARIADNA-Tejiendo-exponencial/dp/B0DJCTLSP6/" target="_blank" rel="noopener" title="El Hilo de Ariadna" aria-label="El Hilo de Ariadna (Amazon)"><span class="mini c1" aria-hidden="true">HA</span><span class="t">El Hilo de Ariadna</span></a></li>
+      <li class="rv"><a class="bk" href="https://www.amazon.es/s?k=El+Silencio+de+la+Humanidad+David+Hernan+Tardini" target="_blank" rel="noopener" title="El Silencio de la Humanidad" aria-label="El Silencio de la Humanidad (Amazon)"><span class="mini c3" aria-hidden="true">SH</span><span class="t">El Silencio de la Humanidad</span></a></li>
+      <li class="rv"><a class="bk" href="https://www.amazon.es/AGILE-VERDADES-MEDIAS-FALSAS-EXPECTATIVAS/dp/B0CM5LN574" target="_blank" rel="noopener" title="AGILE: Half-Truths and False Expectations" aria-label="AGILE: Half-Truths and False Expectations (Amazon)"><span class="mini c4" aria-hidden="true">Ag</span><span class="t">AGILE: Half-Truths and False Expectations</span></a></li>
+      <li class="rv"><a class="bk" href="https://www.amazon.com/-/es/David-Hernan-Tardini/dp/B0BS93Z5H7" target="_blank" rel="noopener" title="Sustainable Agility Based on the Experience of Real Implementations in Large Companies" aria-label="Sustainable Agility Based on the Experience of Real Implementations in Large Companies (Amazon)"><span class="mini c3" aria-hidden="true">SA</span><span class="t">Sustainable Agility Based on the Experience of Real Implementations in Large Companies</span></a></li>
+      <li class="rv"><a class="bk" href="https://www.amazon.com/-/es/David-Hernan-Tardini/dp/B0B1C2Z56R" target="_blank" rel="noopener" title="Agile Sustainable Development" aria-label="Agile Sustainable Development (Amazon)"><span class="mini c1" aria-hidden="true">AS</span><span class="t">Agile Sustainable Development</span></a></li>
+      <li class="rv"><a class="bk" href="https://www.amazon.es/Agilidad-cultura-corporativa-Hernan-Tardini-ebook/dp/B085S5R2PV" target="_blank" rel="noopener" title="Agility and Corporate Culture" aria-label="Agility and Corporate Culture (Amazon)"><span class="mini c4" aria-hidden="true">AC</span><span class="t">Agility and Corporate Culture</span></a></li>
+      <li class="rv"><a class="bk" href="https://www.amazon.es/camino-Agilidad-David-Hernan-Tardini/dp/B08QT9ZQF9" target="_blank" rel="noopener" title="The Way of Agile" aria-label="The Way of Agile (Amazon)"><span class="mini c2" aria-hidden="true">WA</span><span class="t">The Way of Agile</span></a></li>
+    </ul>
     <div class="scrum rv">
       <p>Co-translator of the Spanish editions of the official <b>Scrum</b> and <b>Nexus</b> guides, and co-author of the <b>Scrum with Kanban</b> guide.</p>
       <a href="https://scrum.org/" target="_blank" rel="noopener">Scrum.org ↗</a>
